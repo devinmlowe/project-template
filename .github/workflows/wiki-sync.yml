@@ -41,8 +41,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${GH_TOKEN}" ]; then
-            echo "::error::The WIKI_PAT secret is not set, so the wiki cannot be pushed to."
-            exit 1
+            echo "::warning::WIKI_PAT secret not set — skipping wiki sync (set it to enable publishing)."
+            exit 0
           fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"

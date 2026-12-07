@@ -52,7 +52,9 @@ Five files under `.github/workflows/` (all included in this template):
 | `pr-title.yml` | PR | `pr-title` — Conventional Commits gate |
 | `pii-guard.yml` | push + PR | `scan` — no hostnames/IPs/tokens/personal emails in committed files |
 | `agent-review.yml` | **pull_request_target** | `agent-review` — Claude reviews the diff |
-| `wiki-sync.yml` | push to main (docs/wiki) | `wiki` — publishes `docs/wiki/*.md` to the GitHub wiki (needs `WIKI_PAT` secret) |
+| `wiki-sync.yml` | push to main (docs/wiki) | `wiki` — publishes `docs/wiki/*.md` to the GitHub wiki (needs `WIKI_PAT` secret; **soft-skips with a warning until it's set**) |
+
+Publisher helper: `.github/scripts/wiki-publish.mjs` (ships with the skeleton).
 
 **Do not skip `agent-review.yml`.** It uses `pull_request_target`, which is
 **blocked by default in public repos since GitHub's 2026-12-02 policy**. See
