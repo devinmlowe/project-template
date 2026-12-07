@@ -54,7 +54,9 @@ Five files under `.github/workflows/` (all included in this template):
 | `agent-review.yml` | **pull_request_target** | `agent-review` — Claude reviews the diff |
 | `wiki-sync.yml` | push to main (docs/wiki) | `wiki` — publishes `docs/wiki/*.md` to the GitHub wiki (needs `WIKI_PAT` secret; **soft-skips with a warning until it's set**) |
 
-Publisher helper: `.github/scripts/wiki-publish.mjs` (ships with the skeleton).
+Publisher helper: `.github/scripts/wiki-publish.mjs`; agent-review needs
+`.github/scripts/agent-review.mjs` + `.github/review-guidelines.md` (all ship
+with this skeleton) and the `OPENROUTER_API_KEY` secret.
 
 **Do not skip `agent-review.yml`.** It uses `pull_request_target`, which is
 **blocked by default in public repos since GitHub's 2026-12-02 policy**. See
@@ -208,3 +210,12 @@ From a Claude Code REPL in the local clone:
 - `~/.claude/` and home-dir `CLAUDE-*.md` files are hands-off for agents.
 - Issues carry Conventional-Commits titles; work closes via PR, never
   direct-to-main (the ruleset makes that more than a rule).
+
+## Open decision (flagged, not settled)
+
+`.github/` diffs currently can't pass agent-review on the source repos (the
+review script's protected-path regex fails any `.github/` change), so merging
+CI changes requires a temporary ruleset drop (nova-voice PR #12 workaround on
+2026-12-07). Until Devin picks a fix — e.g. excluding `.github/workflows/`
+from the protected regex, or a maintainer-bypass — treat `.github/` changes
+as high-friction here. Documented as a decision point, not a rule.
