@@ -128,13 +128,18 @@ gh api -X PUT repos/devinmlowe/<name>/actions/permissions/workflow \
 ## Phase 5 — Claude Code Project [MANUAL — mostly]
 
 - **[MANUAL] Create the project on claude.ai** — New project, give it a short
-  description prompt. Connect the GitHub repo as the project repo; add related
-  repos (e.g. `dustin-simulator` as the pattern reference).
-- **[MANUAL] Paste Project instructions** — Settings → Memory → Project
-  instructions (16,000-char box). Start from
-  [`PROJECT-INSTRUCTIONS.template.md`](PROJECT-INSTRUCTIONS.template.md) in
-  this repo: common fleet core is canonical there; append the project's own
-  section (what it is, fixed decisions, test lanes, backlog, hardware facts).
+  description prompt. Then configure **four** surfaces (all web-UI):
+  1. **Repo linkage** — connect the GitHub repo as the project repo; add
+     related repos (e.g. `dustin-simulator` as the pattern reference).
+  2. **Project instructions** — Settings → Memory → Project instructions
+     (16,000-char box). Start from
+     [`PROJECT-INSTRUCTIONS.template.md`](PROJECT-INSTRUCTIONS.template.md):
+     common fleet core is canonical there; append the project's own section.
+  3. **Goal field** — "What do you want to work on?" gets the current
+     objective (e.g. a burndown queue pointer). Keep it to priorities, not
+     instructions — instructions live in Project instructions.
+  4. **Local folder access** — grant the cloud project access to the
+     `~/src/<name>` folder on the mini.
 - **[MANUAL] Remote Control approval card** — the first time the agent opens
   the local workspace folder, an approval card appears. **Press Allow.**
 - **[MANUAL] Claude Code trust dialog** — on the first `claude` in a fresh
